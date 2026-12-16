@@ -3,7 +3,6 @@
 #include <iostream>
 #include <map>
 #include <string>
-#include <clocale>
 using namespace std;
 
 struct Pelmeni {
@@ -21,7 +20,7 @@ private:
 
 public:
 
-    // Добавление товара
+//инстанцированием - компилятор подставляет нужные типы и создаёт конкретную реализацию
     void dobavit() {
         T tovar;
 
@@ -44,7 +43,6 @@ public:
         cout << "Товар добавлен!\n";
     }
 
-    // Просмотр товаров
     void pokazat() {
         for (auto it = pelimeni.begin(); it != pelimeni.end(); ++it) {
             cout << "\nID: " << it->first;
@@ -56,8 +54,7 @@ public:
         }
     }
 
-    // Поиск товара
-    typename map<int, T>::iterator nayti(int id) {
+    typename map<int, T>::iterator nayti(int id) {     //Итератор — это указатель, который показывает, на каком товаре мы сейчас находимся.
         for (auto it = pelimeni.begin(); it != pelimeni.end(); ++it) {
             if (it->first == id) {
                 return it;
@@ -67,7 +64,6 @@ public:
         return pelimeni.end();
     }
 
-    // Изменение товара
     void izmenit() {
         int id;
 
@@ -89,7 +85,6 @@ public:
         cout << "Товар изменён!\n";
     }
 
-    // Удаление товара
     void udalit() {
         int id;
 
@@ -103,7 +98,6 @@ public:
         cout << "Товар удалён!\n";
     }
 
-    // Забрать одну упаковку
     void zabrat() {
         int id;
 
@@ -117,7 +111,6 @@ public:
         cout << "Одна упаковка забрана!\n";
     }
 
-    // Увеличить количество
     void dobavitKolichestvo() {
         int id, kolichestvo;
 
