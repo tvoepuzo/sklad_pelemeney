@@ -1,12 +1,12 @@
 ﻿#include <Windows.h> 
 #pragma execution_character_set("utf-8")
 #include <iostream>
-#include <list>
+#include <map>
 #include <string>
+#include <clocale>
 using namespace std;
 
 struct Pelmeni {
-    int id;
     string nazvanie;
     string proizvoditel;
     double cena;
@@ -16,7 +16,7 @@ struct Pelmeni {
 template <typename T>
 class Sklad {
 private:
-    list<T> pelimeni;
+    map<int, T> pelimeni;
     int nomer = 1;
 
 public:
@@ -24,7 +24,6 @@ public:
     // Добавление товара
     void dobavit() {
         T tovar;
-        tovar.id = nomer++;
 
         cout << "Название пельменей: ";
         cin.ignore();
@@ -39,36 +38,39 @@ public:
         cout << "Количество: ";
         cin >> tovar.kolichestvo;
 
-        pelimeni.push_back(tovar);
+        pelimeni[nomer] = tovar;
+        nomer++;
 
         cout << "Товар добавлен!\n";
     }
 
     // Просмотр товаров
     void pokazat() {
-        for (T tovar : pelimeni) {
-            cout << "\nID: " << tovar.id;
-            cout << "\nНазвание: " << tovar.nazvanie;
-            cout << "\nПроизводитель: " << tovar.proizvoditel;
-            cout << "\nЦена: " << tovar.cena;
-            cout << "\nКоличество: " << tovar.kolichestvo;
+        for (auto it = pelimeni.begin(); it != pelimeni.end(); ++it) {
+            cout << "\nID: " << it->first;
+            cout << "\nНазвание: " << it->second.nazvanie;
+            cout << "\nПроизводитель: " << it->second.proizvoditel;
+            cout << "\nЦена: " << it->second.cena;
+            cout << "\nКоличество: " << it->second.kolichestvo;
             cout << "\n-------------------\n";
         }
     }
 
     // Поиск товара
-    typename list<T>::iterator nayti(int id) {
-        for (auto it = pelimeni.begin(); it != pelimeni.end(); it++) {
-            if (it->id == id) {
+    typename map<int, T>::iterator nayti(int id) {
+        for (auto it = pelimeni.begin(); it != pelimeni.end(); ++it) {
+            if (it->first == id) {
                 return it;
             }
         }
+
         return pelimeni.end();
     }
 
     // Изменение товара
     void izmenit() {
         int id;
+
         cout << "Введите ID: ";
         cin >> id;
 
@@ -76,13 +78,13 @@ public:
 
         cout << "Новое название: ";
         cin.ignore();
-        getline(cin, it->nazvanie);
+        getline(cin, it->second.nazvanie);
 
         cout << "Новый производитель: ";
-        getline(cin, it->proizvoditel);
+        getline(cin, it->second.proizvoditel);
 
         cout << "Новая цена: ";
-        cin >> it->cena;
+        cin >> it->second.cena;
 
         cout << "Товар изменён!\n";
     }
@@ -90,10 +92,12 @@ public:
     // Удаление товара
     void udalit() {
         int id;
+
         cout << "Введите ID: ";
         cin >> id;
 
         auto it = nayti(id);
+
         pelimeni.erase(it);
 
         cout << "Товар удалён!\n";
@@ -102,11 +106,13 @@ public:
     // Забрать одну упаковку
     void zabrat() {
         int id;
+
         cout << "Введите ID: ";
         cin >> id;
 
         auto it = nayti(id);
-        it->kolichestvo--;
+
+        it->second.kolichestvo--;
 
         cout << "Одна упаковка забрана!\n";
     }
@@ -123,7 +129,7 @@ public:
         cout << "Сколько добавить? ";
         cin >> kolichestvo;
 
-        it->kolichestvo += kolichestvo;
+        it->second.kolichestvo += kolichestvo;
 
         cout << "Количество увеличено!\n";
     }
