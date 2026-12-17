@@ -43,8 +43,8 @@ public:
         cout << "Товар добавлен!\n";
     }
 
-    void pokazat() {
-        for (auto it = pelimeni.begin(); it != pelimeni.end(); ++it) {
+    void pokazat() {                                  //указ. ЗА последним эл
+        for (auto it = pelimeni.begin(); it != pelimeni.end(); ++it) {   //Итераторы
             cout << "\nID: " << it->first;
             cout << "\nНазвание: " << it->second.nazvanie;
             cout << "\nПроизводитель: " << it->second.proizvoditel;
@@ -54,14 +54,8 @@ public:
         }
     }
 
-    typename map<int, T>::iterator nayti(int id) {     //Итератор — это указатель, который показывает, на каком товаре мы сейчас находимся.
-        for (auto it = pelimeni.begin(); it != pelimeni.end(); ++it) {
-            if (it->first == id) {
-                return it;
-            }
-        }
-
-        return pelimeni.end();
+    typename map<int, T>::iterator nayti(int id) {  //Итератор — это специальный объект, который позволяет
+        return pelimeni.find(id);    //перемещаться по элементам контейнера, получать доступ и работать с ними. 
     }
 
     void izmenit() {
@@ -78,36 +72,26 @@ public:
 
         cout << "Новый производитель: ";
         getline(cin, it->second.proizvoditel);
-
         cout << "Новая цена: ";
         cin >> it->second.cena;
-
         cout << "Товар изменён!\n";
     }
 
     void udalit() {
         int id;
-
         cout << "Введите ID: ";
         cin >> id;
-
         auto it = nayti(id);
-
         pelimeni.erase(it);
-
         cout << "Товар удалён!\n";
     }
 
     void zabrat() {
         int id;
-
         cout << "Введите ID: ";
         cin >> id;
-
         auto it = nayti(id);
-
         it->second.kolichestvo--;
-
         cout << "Одна упаковка забрана!\n";
     }
 
@@ -116,14 +100,10 @@ public:
 
         cout << "Введите ID: ";
         cin >> id;
-
         auto it = nayti(id);
-
         cout << "Сколько добавить? ";
         cin >> kolichestvo;
-
         it->second.kolichestvo += kolichestvo;
-
         cout << "Количество увеличено!\n";
     }
 };
@@ -132,7 +112,7 @@ int main() {
     SetConsoleCP(65001); 
     SetConsoleOutputCP(65001);
 
-    Sklad<Pelmeni> sklad;
+    Sklad<Pelmeni> sklad;  //класс склада для структуры Pelmeni
     int menu = -1;
 
     while (menu != 0) {
